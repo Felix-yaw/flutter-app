@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:login/signIn.dart';
+import 'package:login/signUp.dart';
 
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -30,7 +32,16 @@ class _OnboardingState extends State<Onboarding> {
              SizedBox(height: 40),
              Text(' Welcome Back', style:TextStyle(color: Colors.white, fontSize:35.0, fontWeight:  FontWeight.bold)),
           SizedBox(height: 40,),
-          Container(
+         GestureDetector(
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => SignIn()),
+    );
+  },
+        
+         
+    child : Container(
                   padding: EdgeInsets.only(top: 12, bottom: 12),
             margin: EdgeInsets.only(left:40, right : 40),
   width: MediaQuery.of(context).size.width,
@@ -38,19 +49,36 @@ class _OnboardingState extends State<Onboarding> {
   child: Center(
     child:Text('SIGN IN', style:TextStyle(color: Colors.white, fontSize:25.0))
     ),
+)
 ),
 SizedBox(height: 40.0),
-          Container(
-            padding: EdgeInsets.only(top: 12, bottom: 12),
-            margin: EdgeInsets.only(left:40, right : 40),
-  width: MediaQuery.of(context).size.width,
-  decoration: BoxDecoration(
-   color: Colors.white,
-   borderRadius: BorderRadius.circular(25)), 
-  child: Center(
-    child:Text('SIGN UP', style:TextStyle(color: Colors.black, fontSize:25.0))
+GestureDetector(
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => SignUp()),
+    );
+  },
+  child: Container(
+    padding: EdgeInsets.only(top: 12, bottom: 12),
+    margin: EdgeInsets.only(left: 40, right: 40),
+    width: MediaQuery.of(context).size.width,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(25),
     ),
+    child: Center(
+      child: Text(
+        'SIGN UP',
+        style: TextStyle(
+          color: Colors.black,
+          fontSize: 25.0,
+        ),
+      ),
+    ),
+  ),
 ),
+
 Text('Login With Social Media',
         style: TextStyle(color: Colors.white, fontSize: 20),
         ),

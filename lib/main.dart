@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:login/signIn.dart';
+import 'package:login/onboarding.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
       title: 'auth UI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true),
-      home: const SignIn()
+      home: const Onboarding()
     );
       
   }
